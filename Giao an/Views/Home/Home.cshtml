@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/Layout/MainLayout.cshtml";
+}
+
+
+
+<link href="~/Content/CSS/Other Webpage/MainMenu.css" type="text/css" rel="stylesheet" />
+
+<div class="Menu">
+
+    <div class="Menu-Left">
+        <h1>Các hãng điện thoại</h1>
+        <br />
+        @{
+            Html.RenderAction("CategoryPartial", "Category");
+        }
+    </div>
+
+
+
+    <div class="Menu-Middle">
+        <div class="Banner-Storage">
+
+            <!-- Picture 1 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner1.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 2 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner2.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 3 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner3.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 4 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner4.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 5 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner5.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 6 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner6.png" class="Banner-Picture" />
+            </div>
+
+            <!-- Picture 7 -->
+            <div class="Banner NoShow">
+                <img src="~/Content/Picture/Banner/Banner7.png" class="Banner-Picture" />
+            </div>
+
+
+
+            <!-- Nút tiến tới - lui -->
+            <!-- &#10094: Nút lui -->
+            <a class="Previous" onclick="PlusBanner(-1)">&#10094;</a>
+
+            <!-- &#10095: Nút tới -->
+            <a class="Next" onclick="PlusBanner(1)">&#10095;</a>
+        </div>
+
+
+
+        <div style="text-align:center">
+            <span class="dot" onclick="CurrentBanner(1)"></span>
+            <span class="dot" onclick="CurrentBanner(2)"></span>
+            <span class="dot" onclick="CurrentBanner(3)"></span>
+            <span class="dot" onclick="CurrentBanner(4)"></span>
+            <span class="dot" onclick="CurrentBanner(5)"></span>
+            <span class="dot" onclick="CurrentBanner(6)"></span>
+            <span class="dot" onclick="CurrentBanner(7)"></span>
+        </div>
+
+        <script src="~/Content/Java/Banner.js"></script>
+    </div>
+
+
+
+    <div class="Menu-Right">
+        <div class="Poster-Storage">
+            <img src="~/Content/Picture/Poster/Poster1.png" class="Poster" />
+            <img src="~/Content/Picture/Poster/Poster2.png" class="Poster" />
+        </div>
+    </div>
+</div>
+
+<div class="Main">
+    @{Html.RenderAction("GroupByTop8", "OrderDetail");
+    }
+</div>

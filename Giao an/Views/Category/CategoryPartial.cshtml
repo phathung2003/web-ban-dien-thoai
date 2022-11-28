@@ -1,0 +1,10 @@
+﻿@model IEnumerable<Giao_an.Models.Category>
+@{
+    foreach (var item in Model)
+    {
+        <p1>
+            @Html.ActionLink(item.CategoryName, "ProductDetailMain", "ProductDetail", new { category = item.CategoryName }, "")
+        </p1>
+        <hr />
+    }
+}

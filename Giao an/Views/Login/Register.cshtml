@@ -1,0 +1,116 @@
+﻿@model Giao_an.Models.Account
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/Layout/MainLayout.cshtml";
+}
+
+<style>
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+    <h2>Đăng ký</h2>
+    @using (Html.BeginForm("Register", "Login", FormMethod.Post, new
+    {
+        enctype = "multipart/form-data"
+    }))
+    {
+        @Html.AntiForgeryToken()
+
+
+        if (ViewBag.ErrorRegister != null)
+        {
+            <p style="color:red;font-weight:bold">@ViewBag.ErrorRegister</p>
+        }
+
+
+<div class="form-horizontal" style="position:inherit">
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfirmPassword, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.ConfirmPassword, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Role, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-10" style="float:left">
+            <table style="align-content:center">
+                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                {
+                    <tr>
+                        <td style="padding-left: 1.25em;">
+                            @Html.RadioButtonFor(model => model.Role, value: "Admin")
+                            <label for="text" style="font-weight:normal">Admin</label>
+                        </td>
+                    </tr>
+
+                }
+
+                <tr>
+                    <td style="padding-left: 1.25em;">
+                        @Html.RadioButtonFor(model => model.Role, value: "Bán hàng")
+                        <label for="text" style="font-weight:normal">Người bán hàng</label>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding-left: 1.25em;">
+                        @Html.RadioButtonFor(model => model.Role, value: "Khách hàng")
+                        <label for="text" style="font-weight:normal">Khách hàng</label>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+
+ 
+    <div>
+        <input type="submit" name="Đăng ký" value="Đăng ký" />
+        <input type="reset" value="Xoá thông tin" />
+    </div>
+</div>
+            }
+

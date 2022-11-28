@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Giao_an.Models.OrderDetail>
+
+@{
+    ViewBag.Title = "OrderDetail";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<h2>Chi tiết</h2>
+
+<p>
+    @Html.ActionLink("Quay lại trang chính", "OrderMain")
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Hình sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th></th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Product.ProductName)</td>
+                <td><img src="@Url.Content(item.Product.Image)" height="50" width="50" /></td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Product.Price)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Total)</td>
+
+            </tr>
+        }
+    </tbody>
+
+
+    <tfoot>
+        <tr>
+            <td colspan="6" style="text-align:right">Tổng tiền: @ViewBag.TotalMoney</td>
+        </tr>
+
+    </tfoot>
+</table>

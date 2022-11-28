@@ -1,0 +1,71 @@
+﻿.Banner-Storage {
+    width: 700px;
+    height: 300px;
+    position: absolute;
+}
+
+.Banner-Picture {
+    width: 700px;
+    height: 300px;
+}
+
+.NoShow{
+    display: none;
+}
+
+.Next, .Previous {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    font-weight: bold;
+    font-size: 20px;
+    color: orange;
+    padding: 16px;
+    margin-top: -22px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.Next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.Next:hover, .Previous:hover{
+    background-color:black;
+    opacity:50%;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #BBB;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    margin-top: 270px;
+    transition: background-color 0.6s ease;
+}
+
+    .active, .dot:hover {
+        background-color: #717171;
+    }
+
+.Fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes Fade {
+    from {
+        opacity: .4
+    }
+
+    to {
+        opacity: 1
+    }
+}

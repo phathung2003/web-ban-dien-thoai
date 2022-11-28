@@ -1,0 +1,5 @@
+﻿.Table{
+    border:1px solid blue;
+    border-collapse:separate;
+    width:150px;
+}

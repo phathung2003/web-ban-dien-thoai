@@ -1,0 +1,59 @@
+﻿*{
+
+}
+
+/* Menu */
+.Menu {
+    display: flex;
+    width: 1200px;
+    /*    background-color: red;*/
+    height: 310px;
+    margin: 10px auto;
+}
+
+/* Menu Left */
+.Menu-Left {
+    width: 205px;
+/*    background-color: green;*/
+}
+
+.Menu-HyperLink {
+    color: black;
+    font-size: 24px;
+    line-height: 50px;
+    padding-left: 10px;
+}
+
+.Menu-Left h1 {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* Menu Middle */
+.Menu-Middle {
+    width: 700px;
+    margin: 0 15px 0 15px;
+/*    background-color: blue;*/
+}
+
+/* Menu Right */
+.Menu-Right {
+    width: 250px;
+/*    background-color: yellow;*/
+}
+
+.Poster-Storage {
+    line-height: 5em;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.Poster {
+    width: 210px;
+    height: 113px;
+    margin: 0 auto;
+}
+
+

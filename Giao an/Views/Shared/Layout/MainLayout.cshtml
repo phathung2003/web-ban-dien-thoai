@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <!-- Link Bootstrap -->
+    <link href="~/Content/Bootstrap/CSS/" type="text/css" rel="stylesheet" />
+    <!-- Link CSS -->
+    <link href="~/Content/CSS/MainLayout.css" type="text/css" rel="stylesheet" />
+    <link href="~/Content/CSS/DropdownList.css" type="text/css" rel="stylesheet" />
+    <link href="~/Content/CSS/Banner.css" type="text/css" rel="stylesheet" />
+
+    <!-- Link Icon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+</head>
+
+
+
+
+
+<body style="padding-top:0">
+    <!-- Header -->
+    <div class="Header">
+        <nav id="Header-Part">
+
+            <img src="~/Content/Picture/Logo.png" class="Header-Logo" />
+
+
+
+            <ul id="Menu-bar">
+                <li>
+                    <a href="@Url.Action("Home","Home")">
+                        Trang chủ
+                    </a>
+                </li>
+
+
+
+                <li>
+                    <div class="dropdown">
+                        <p class="dropbtn"> Danh mục
+
+                            <i class="fa fa-caret-down"></i>
+                        </p>
+                        <div class="dropdown-content">
+                            @{
+                                Html.RenderAction("CategoryPartial", "Category");
+                            }
+                        </div>
+                    </div>
+                </li>
+
+
+                <li>
+                    <span>
+                        <a href="/ShoppingCart/ShowCart">
+                            <span class="glyphicon glyphicon-shopping-cart"></span>
+                            @Html.Action("BagCart", "ShoppingCart")
+
+                            Giỏ hàng
+                        </a>
+                    </span>
+
+                </li>
+
+                <li>
+                    @if (Session["Name"] == null)
+                    {
+                        <a href="/Login/Login">
+                            <span class="glyphicon glyphicon-log-in"></span>
+                            Đăng nhập
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="dropdown">
+                            <p class="dropbtn"> <text>Xin chào</text> @Session["Name"]</p>
+                            <div class="dropdown-content">
+                                <a href="@Url.Action("LogOut", "Login")">Đăng xuất</a>
+                            </div>
+                        </div>            
+                    }
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Script để stick thanh Header -->
+            <script src="~/Content/Java/Main-Header.js"></script>
+        </div>
+
+
+
+        <!-- Menu -->
+        <!-- Main -->
+        @*<div class="Main">
+                @RenderBody()
+            </div>*@
+
+
+
+
+        <div class="Main">
+            <div class="container body-content">
+                @RenderBody()
+                <hr />
+            </div>
+        </div>
+
+
+
+
+
+
+        <!-- Footer -->
+        <div class="Footer">
+
+            <!-- Left Side -->
+            <div class="Footer-Left">
+                <p>Công ty TNHH MTV Gà Nướng Tây Ninh</p>
+                <p>Ga Nuong Tay Ninh Co.Ltd</p>
+                <p>GPĐKKD số: 0000000000, cấp ngày 28/11/2022</p>
+
+                <!-- Icon Nhà -->
+                <p>
+                    <i class="fa fa-home">  Địa chỉ: 123 Đường Đâu đó, Phường Nơi nào, Quận Ở đâu</i>
+                </p>
+
+                <!-- Icon Điện thoại-->
+                <p>
+                    <i class="fa fa-phone"> Tổng đài liên hệ: 0900.000.000</i>
+                </p>
+
+                <!-- Icon Email -->
+                <p>
+                    <!-- Icon Email -->
+                    <i class="fa fa-envelope"> Email: contact@example.com</i>
+                </p>
+
+                <p>Copyright &copy; Nguyen Phat Hung</p>
+
+                <br />
+                <p>Với sự trợ giúp của</p>
+                <ul style="list-style: none;">
+                    <li>
+                        <p>Nguyễn Minh Trí ( Trí Lỏ :D ) - Cố vấn, Fix bug</p>
+                    </li>
+                    <li>
+                        <p>Lưu Chí Cường - Cung cấp tài liệu</p>
+                    </li>
+                    <li>
+                        <p>Trần Duy Khương - Cố vấn</p>
+                    </li>
+
+                </ul>
+
+                <p>Thank you so much - You guy great!</p>
+            </div>
+
+
+            <!-- Right Side -->
+            <div class="Footer-Right">
+                <h1>Các hãng điện thoại</h1>
+
+                <div class="Footer-HyperLink">
+                    <p>
+                        @Html.Action("CategoryPartial", "Category");
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,18 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Kết quả build
+[Bb]in/
+[Oo]bj/
+
+# Thư viện NuGet, Visual Studio tự tải lại khi build
+/packages/
+
+# File database
+*.mdf
+*.ldf

@@ -1,0 +1,53 @@
+﻿@model Giao_an.Models.Order
+
+@{
+    ViewBag.Title = "Status";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<h2>Status</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div style="display:flex;">
+    <button type="submit" class="btn btn-primary" name="btn" value="InProgress">Đang xử lý</button>
+    <button type="submit" class="btn btn-danger"  name="btn" value="Denied" style="margin-left: 30px">Huỷ đơn</button>
+    <button type="submit" class="btn btn-warning" name="btn" value="Delivery" style="margin-left: 30px">Đang giao hàng</button>
+    <button type="submit" class="btn btn-success" name="btn" value="Completed" style="margin-left: 30px">Hoàn thành</button>
+</div>
+
+<div style="display:none">
+    @Html.EditorFor(model => model.IDOrder)
+</div>
+    <h3>Đơn hàng</h3>
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IDOrder)</th>
+            <th>@Html.DisplayNameFor(model => model.CustomerName)</th>
+            <th>@Html.DisplayNameFor(model => model.Phone)</th>
+            <th>@Html.DisplayNameFor(model => model.DeliveryAddress)</th>
+            <th>@Html.DisplayNameFor(model => model.XuatHoaDon)</th>
+            <th>@Html.DisplayNameFor(model => model.OrderDate)</th>
+            <th>@Html.DisplayNameFor(model => model.State)</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>@Html.DisplayFor(model => model.IDOrder)</td>
+            <td>@Html.DisplayFor(model => model.CustomerName)</td>
+            <td>@Html.DisplayFor(model => model.Phone)</td>
+            <td>@Html.DisplayFor(model => model.DeliveryAddress)</td>
+            <td>@Html.DisplayFor(model => model.XuatHoaDon)</td>
+            <td>@Html.DisplayFor(model => model.OrderDate)</td>
+            <td>@Html.DisplayFor(model => model.State)</td>
+        </tr>
+    </table>
+    <div>
+        @{Html.RenderAction("OrderDetail2", "OrderDetail");}
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "OrderMain")
+</div>

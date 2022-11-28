@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Giao_an.Models.Product>
+
+@{
+    ViewBag.Title = "GroupProductMain";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<h2>Danh sách sản phẩm</h2>
+
+<p>
+    @Html.ActionLink("Tạo mới", "ProductAdd")
+</p>
+
+
+
+
+@using (Html.BeginForm("ProductMain", "Product", FormMethod.Get))
+{
+    <input type="text" name="NameSearch" />
+    <input type="submit" value="Tìm kiếm" />
+    @Html.ActionLink("Sắp xếp theo danh mục", "ProductMain", new { sortOrder = ViewBag.CategorySort })
+    <br />
+    <br />
+    <p style="color:red;font-size:15px;font-weight:bold">
+        @Session["EditError"]
+    </p>
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IDProduct)</th>
+            <th>@Html.DisplayNameFor(model => model.Category.CategoryName)</th>
+            <th>@Html.DisplayNameFor(model => model.ProductName)</th>
+            <th>@Html.DisplayNameFor(model => model.Inventory)</th>
+            <th>@Html.DisplayNameFor(model => model.Sold)</th>
+            <th>@Html.DisplayNameFor(model => model.Image)</th>
+            <th>@Html.DisplayNameFor(model => model.Price)</th>
+            <th></th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.IDProduct)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Category.CategoryName)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.ProductName)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Inventory)</td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Sold)</td>
+                <td style="vertical-align: middle"><img src="@Url.Content(item.Image)" height=80px /></td>
+                <td style="vertical-align: middle">@Html.DisplayFor(modelItem => item.Price)</td>
+                <td style="vertical-align: middle">
+                    @Html.ActionLink("Chỉnh sửa", "ProductEdit", new { id = item.IDProduct }) |
+                    @Html.ActionLink("Chi tiết", "ProductDetail", new { id = item.IDProduct }) |
+                    @Html.ActionLink("Xoá", "ProductDelete", new { id = item.IDProduct })
+                </td>
+            </tr>
+        }
+    </table>
+}

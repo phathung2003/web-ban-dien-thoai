@@ -1,0 +1,97 @@
+﻿@model Giao_an.Models.Product
+
+@{
+    ViewBag.Title = "GroupProductDelete";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+<link rel='stylesheet' type='text/css' media='screen' href='~/Content/CSS/Other Webpage/ProductDetail.css'>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+    <h2>Xoá sản phẩm</h2>
+
+    <h3>Bạn có muốn xoá sản phẩm sau đây ?</h3>
+    <div>
+        <hr />
+        <div style="display:flex">
+
+            <div class="Picture">
+                <img src="@Url.Content(Model.Image)" width="358px" height="358px" />
+            </div>
+
+            <div class="Sold">
+
+
+                <p style="font-weight:bold;font-size:30px">
+                    @Html.DisplayFor(model => model.ProductName)
+                </p>
+
+                <p style="font-weight:bold;font-size:25px;color:red">
+                    @Html.DisplayFor(model => model.Price)
+                </p>
+
+
+
+
+                @if (Model.Inventory <= 0)
+                {
+                    <p> Hết hàng</p>
+                }
+
+            </div>
+            <div class="Form">
+                <table>
+                    <tr>
+                        <td colspan="2" style="text-align:center;font-weight:bold">
+                            Thông tin sản phẩm
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.LabelFor(model => model.IDCategory)</td>
+                        <td>@Html.DisplayFor(model => model.IDCategory)</td>
+                    </tr>
+
+                    <tr>
+                        <td>@Html.LabelFor(model => model.Category.CategoryName)</td>
+                        <td>@Html.DisplayFor(model => model.Category.CategoryName)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Người thêm danh mục</td>
+                        <td>@Html.DisplayFor(model => model.Category.Account.Name)</td>
+                    </tr>
+
+                    <tr>
+                        <td>@Html.LabelFor(model => model.IDAddPerson)</td>
+                        <td>@Html.DisplayFor(model => model.Account.Name)</td>
+                    </tr>
+
+                    <tr>
+                        <td>@Html.LabelFor(model => model.Inventory)</td>
+                        <td>@Html.DisplayFor(model => model.Inventory)</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>@Html.LabelFor(model => model.Sold)</td>
+                        <td>@Html.DisplayFor(model => model.Sold)</td>
+                    </tr>
+
+                </table>
+
+                <div class="form-actions no-color" style="margin-top:30px;">
+                    <input type="submit" value="Đồng ý" class="btn btn-danger" /> |
+                    @Html.ActionLink("Quay về trang chính", "ProductMain")
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+ 
+}

@@ -1,0 +1,35 @@
+﻿@using Giao_an.Models;
+@using PagedList.Mvc;
+@model PagedList.PagedList<Product>
+@{
+    ViewBag.Title = "Trang sản phẩm";
+    Layout = "~/Views/Shared/Layout/MainLayout.cshtml";
+}
+<link href="~/Content/CSS/Other Webpage/DetailProductMain.css" type="text/css" rel="stylesheet" />
+<h2>Điện thoại @Session["Category"] </h2>
+<div class="container">
+    <div class="row">
+        @foreach (var pro in Model)
+        {
+            <div class="col-sm-12 col-sm-6 col-md-3 col-lg-3 news-detail">
+                <a href="@Url.Action("EachProductDetail", "ProductDetail", new { id = pro.IDProduct })">
+                    <img src="@Url.Content(pro.Image)" class="card-img-top" alt="..." />
+                    <div class="card-pro" style="padding-top:30px">
+
+                        <div style="width: 212px; height: 85px; font-weight: bold; font-size: 14px; font-family: sans-serif !important;">
+                            <p>@Html.DisplayFor(model => pro.ProductName)</p>
+                        </div>
+                        <p style="color:red;font-weight:bold">@Html.DisplayFor(model => pro.Price)</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+    <div style="text-align:center;margin-top:50px;font-weight:bold">
+        Trang @(Model.PageCount<Model.PageNumber ?0 : Model.PageNumber)/@Model.PageCount
+    </div>
+    <div class="MenuPage" style="text-align:center;margin-top:20px;">
+        @Html.PagedListPager(Model, page => Url.Action("ProductDetailMain", new { page = page }))
+    </div>
+</div>
+

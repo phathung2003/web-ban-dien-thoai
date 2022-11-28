@@ -1,0 +1,103 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0px auto;
+}
+
+
+/* Header */
+.Header {
+    width: 100%;
+    height: 150px;
+    margin: 0 auto;
+    background-color: antiquewhite;
+}
+.Header-Logo {
+    width: 300px;
+    height: auto;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+
+nav{
+    width:1200px;
+    text-align:center;
+}
+
+nav ul{
+    width:1200px;
+    margin-top:10px;
+    margin:0 auto;
+}
+
+nav ul li{
+    display: inline-block;
+    list-style:none;
+    margin: 20px 30px;
+    color: black;
+    font-weight:bold;
+}
+
+    nav.sticky {
+        z-index: 99;
+        display: flex;
+        position: fixed;
+        width: 100%;
+        padding: 10px 10%;
+        align-items: center;
+        justify-content: space-between;
+        transition: padding 1s;
+        background-color: antiquewhite;
+        top: 0;
+    }
+    nav.sticky ul {
+        width: auto;
+    }
+
+
+/* Main */
+.Main {
+    width: 1200px;
+    margin-bottom: 20px;
+    height: auto;
+}
+
+
+/* Footer */
+.Footer {
+    width: 1200px;
+    min-height: 50px;
+    border-top: 1px solid grey;
+    background-color: #f8f8f8;
+
+
+    display: flex;
+    flex-direction: row;
+    padding-top: 3px;
+}
+    .Footer p {
+        color: grey;
+        font-size: 13px;
+    }
+.Footer-HyperLink {
+    color: grey;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+    /*Footer Left*/
+    .Footer-Left {
+    margin-left:0;
+}
+
+
+    /* Footer Right*/
+    .Footer-Right{
+        float:right;
+    }
+
+        .Footer-Right h1 {
+            font-size: 13px;
+            font-weight: bold;
+        }
+

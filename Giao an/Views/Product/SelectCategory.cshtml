@@ -1,0 +1,4 @@
+﻿@model Giao_an.Models.Category
+
+@Html.DropDownListFor(model => model.IDCategory,
+    new SelectList(Model.ListCategory.OrderBy(model => model.CategoryName), "IDCategory", "CategoryName", "--Select Category--"))

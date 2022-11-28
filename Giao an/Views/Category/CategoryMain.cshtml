@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Giao_an.Models.Category>
+
+@{
+    ViewBag.Title = "Danh mục";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<!-- Link CSS -->
+<link href="~/Content/CSS/Table.css" type="text/css" rel="stylesheet" />
+
+
+
+<div style="margin:0 auto">
+
+    <h2>Danh mục sản phẩm</h2>
+
+    <p>@Html.ActionLink("Tạo mới", "CategoryCreate")</p>
+
+    @using (Html.BeginForm("CategoryMain", "Category", FormMethod.Get))
+    {
+
+        <input type="text" name="NameSearch" />
+        <input type="submit" value="Tìm kiếm" />
+
+
+        <p></p>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <!-- ID Danh mục -->
+                    <th width="10%">@Html.DisplayNameFor(model => model.IDCategory)</th>
+
+                    <!-- Tên Danh mục -->
+                    <th width="80%">@Html.DisplayNameFor(model => model.CategoryName)</th>
+
+                    <th width="10%"></th>
+                </tr>
+            </thead>
+
+
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <!-- Hiển thị ID Danh mục -->
+                    <td>@Html.DisplayFor(modelItem => item.IDCategory)</td>
+
+
+                    <!-- Hiển thị Tên Danh mục -->
+                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+
+
+                    <!-- Chỉnh sửa -->
+                    <td>
+                        @Html.ActionLink("Chỉnh sửa", "CategoryEdit", new { id = item.IDCategory }) |
+                        @Html.ActionLink("Xoá", "CategoryDelete", new { id = item.IDCategory })
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>
+

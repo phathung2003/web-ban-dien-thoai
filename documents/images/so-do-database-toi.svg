@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="656" viewBox="0 0 884 656" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="13" fill="#f0f6fc" role="img" aria-labelledby="so-do-database-toi-title so-do-database-toi-desc">
+<title id="so-do-database-toi-title">Sơ đồ quan hệ giữa các bảng</title>
+<desc id="so-do-database-toi-desc">Sáu bảng của database GiaoAn: Account thêm Category, Product, Sale và đặt mua Order; Category gồm Product; Sale giảm giá cho Order; Order và Product nối với nhau qua OrderDetail.</desc>
+<!-- Account - Category -->
+<g fill="none" stroke="#c9d1d9"><path d="M131 216L131 104"/><path d="M131 233L131 224M126 228L136 228"/><circle cx="131" cy="220" r="4"/><path d="M131 86L131 96M136 86L131 96L126 86"/><circle cx="131" cy="100" r="4"/></g>
+<text x="140" y="163" text-anchor="start">Thêm</text>
+<!-- Account - Product -->
+<g fill="none" stroke="#c9d1d9"><path d="M258 273L333 273"/><path d="M241 273L250 273M246 268L246 278"/><circle cx="254" cy="273" r="4"/><path d="M351 273L341 273M351 278L341 273L351 268"/><circle cx="337" cy="273" r="4"/></g>
+<text x="302" y="265" text-anchor="middle">Thêm</text>
+<!-- Account - Sale -->
+<g fill="none" stroke="#c9d1d9"><path d="M131 392L131 504"/><path d="M131 375L131 384M136 380L126 380"/><circle cx="131" cy="388" r="4"/><path d="M131 522L131 512M126 522L131 512L136 522"/><circle cx="131" cy="508" r="4"/></g>
+<text x="140" y="452" text-anchor="start">Thêm</text>
+<!-- Account - Order -->
+<g fill="none" stroke="#c9d1d9"><path d="M258 341L299 341Q302 341 302 344L302 497Q302 500 305 500L336 500"/><path d="M241 341L250 341M246 336L246 346"/><circle cx="254" cy="341" r="4"/><path d="M354 500L344 500M354 505L344 500L354 495"/><circle cx="340" cy="500" r="4"/></g>
+<text x="310" y="436" text-anchor="start">Đặt mua</text>
+<!-- Category - Product -->
+<g fill="none" stroke="#c9d1d9"><path d="M270 47L333 47"/><path d="M253 47L262 47M258 42L258 52"/><circle cx="266" cy="47" r="4"/><path d="M351 47L341 47M351 52L341 47L351 42"/><circle cx="337" cy="47" r="4"/></g>
+<text x="302" y="39" text-anchor="middle">Gồm</text>
+<!-- Sale - Order -->
+<g fill="none" stroke="#c9d1d9"><path d="M266 586L336 586"/><path d="M249 586L258 586M254 581L254 591"/><circle cx="262" cy="586" r="4"/><path d="M354 586L344 586M354 591L344 586L354 581"/><circle cx="340" cy="586" r="4"/></g>
+<text x="302" y="578" text-anchor="middle">Giảm giá</text>
+<!-- Product - OrderDetail -->
+<g fill="none" stroke="#c9d1d9"><path d="M609 277L789 277Q792 277 792 280L792 351"/><path d="M614 272L614 282M618 272L618 282"/><path d="M792 369L792 359M787 369L792 359L797 369"/><circle cx="792" cy="355" r="4"/></g>
+<text x="700" y="269" text-anchor="middle">Nằm trong</text>
+<!-- Order - OrderDetail -->
+<g fill="none" stroke="#c9d1d9"><path d="M605 587L789 587Q792 587 792 584L792 513"/><path d="M610 582L610 592M614 582L614 592"/><path d="M792 495L792 505M797 495L792 505L787 495"/><circle cx="792" cy="509" r="4"/></g>
+<text x="698" y="579" text-anchor="middle">Gồm</text>
+<!-- Account -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="21" y="233" width="220" height="142"/><path d="M21 255H241M48 255V375M121 255V375"/></g>
+<text x="131" y="249" font-weight="bold" text-anchor="middle">Account</text>
+<text x="26" y="271">PK</text>
+<text x="53" y="271">IDAccount</text>
+<text x="126" y="271">INT</text>
+<text x="53" y="287">Name</text>
+<text x="126" y="287">NVARCHAR(MAX)</text>
+<text x="53" y="303">Phone</text>
+<text x="126" y="303">NVARCHAR(15)</text>
+<text x="53" y="319">Email</text>
+<text x="126" y="319">NVARCHAR(MAX)</text>
+<text x="53" y="335">Password</text>
+<text x="126" y="335">NVARCHAR(MAX)</text>
+<text x="53" y="351">Role</text>
+<text x="126" y="351">NVARCHAR(MAX)</text>
+<text x="53" y="367">TotalSpent</text>
+<text x="126" y="367">FLOAT</text>
+<!-- Category -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="9" y="8" width="244" height="78"/><path d="M9 30H253M36 30V86M133 30V86"/></g>
+<text x="131" y="24" font-weight="bold" text-anchor="middle">Category</text>
+<text x="14" y="46">PK</text>
+<text x="41" y="46">IDCategory</text>
+<text x="138" y="46">INT</text>
+<text x="41" y="62">CategoryName</text>
+<text x="138" y="62">NVARCHAR(MAX)</text>
+<text x="14" y="78">FK</text>
+<text x="41" y="78">IDAddPerson</text>
+<text x="138" y="78">INT</text>
+<!-- Product -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="351" y="8" width="258" height="398"/><path d="M351 30H609M378 30V406M489 30V406"/></g>
+<text x="480" y="24" font-weight="bold" text-anchor="middle">Product</text>
+<text x="356" y="46">PK</text>
+<text x="383" y="46">IDProduct</text>
+<text x="494" y="46">INT</text>
+<text x="356" y="62">FK</text>
+<text x="383" y="62">IDCategory</text>
+<text x="494" y="62">INT</text>
+<text x="356" y="78">FK</text>
+<text x="383" y="78">IDAddPerson</text>
+<text x="494" y="78">INT</text>
+<text x="383" y="94">ProductName</text>
+<text x="494" y="94">NVARCHAR(MAX)</text>
+<text x="383" y="110">SaveChoice</text>
+<text x="494" y="110">NVARCHAR(MAX)</text>
+<text x="383" y="126">Image</text>
+<text x="494" y="126">NVARCHAR(MAX)</text>
+<text x="383" y="142">Price</text>
+<text x="494" y="142">FLOAT</text>
+<text x="383" y="158">Inventory</text>
+<text x="494" y="158">INT</text>
+<text x="383" y="174">Sold</text>
+<text x="494" y="174">INT</text>
+<text x="383" y="190">ScreenSize</text>
+<text x="494" y="190">DECIMAL(9,1)</text>
+<text x="383" y="206">ResolutionHeight</text>
+<text x="494" y="206">INT</text>
+<text x="383" y="222">ResolutionWidth</text>
+<text x="494" y="222">INT</text>
+<text x="383" y="238">RefressRate</text>
+<text x="494" y="238">INT</text>
+<text x="383" y="254">OperatingSystem</text>
+<text x="494" y="254">NVARCHAR(MAX)</text>
+<text x="383" y="270">Battery</text>
+<text x="494" y="270">INT</text>
+<text x="383" y="286">Weight</text>
+<text x="494" y="286">INT</text>
+<text x="383" y="302">ScreenTechology</text>
+<text x="494" y="302">NVARCHAR(MAX)</text>
+<text x="383" y="318">FrontCamera</text>
+<text x="494" y="318">NVARCHAR(MAX)</text>
+<text x="383" y="334">BackCemera</text>
+<text x="494" y="334">NVARCHAR(MAX)</text>
+<text x="383" y="350">Chipset</text>
+<text x="494" y="350">NVARCHAR(MAX)</text>
+<text x="383" y="366">RAM</text>
+<text x="494" y="366">INT</text>
+<text x="383" y="382">SIM</text>
+<text x="494" y="382">NVARCHAR(MAX)</text>
+<text x="383" y="398">Description</text>
+<text x="494" y="398">NVARCHAR(MAX)</text>
+<!-- Sale -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="13" y="522" width="236" height="126"/><path d="M13 544H249M40 544V648M129 544V648"/></g>
+<text x="131" y="538" font-weight="bold" text-anchor="middle">Sale</text>
+<text x="18" y="560">PK</text>
+<text x="45" y="560">IDSale</text>
+<text x="134" y="560">INT</text>
+<text x="45" y="576">SaleName</text>
+<text x="134" y="576">NVARCHAR(MAX)</text>
+<text x="18" y="592">FK</text>
+<text x="45" y="592">IDAddPerson</text>
+<text x="134" y="592">INT</text>
+<text x="45" y="608">Condition</text>
+<text x="134" y="608">FLOAT</text>
+<text x="45" y="624">Expired</text>
+<text x="134" y="624">DATE</text>
+<text x="45" y="640">SaleInventory</text>
+<text x="134" y="640">INT</text>
+<!-- Order -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="354" y="458" width="251" height="190"/><path d="M354 480H605M381 480V648M485 480V648"/></g>
+<text x="479.5" y="474" font-weight="bold" text-anchor="middle">Order</text>
+<text x="359" y="496">PK</text>
+<text x="386" y="496">IDOrder</text>
+<text x="490" y="496">INT</text>
+<text x="386" y="512">OrderDate</text>
+<text x="490" y="512">DATE</text>
+<text x="359" y="528">FK</text>
+<text x="386" y="528">IDAccount</text>
+<text x="490" y="528">INT</text>
+<text x="386" y="544">CustomerName</text>
+<text x="490" y="544">NVARCHAR(MAX)</text>
+<text x="386" y="560">Phone</text>
+<text x="490" y="560">NVARCHAR(15)</text>
+<text x="386" y="576">DeliveryAddress</text>
+<text x="490" y="576">NVARCHAR(MAX)</text>
+<text x="386" y="592">XuatHoaDon</text>
+<text x="490" y="592">NVARCHAR(10)</text>
+<text x="359" y="608">FK</text>
+<text x="386" y="608">IDSale</text>
+<text x="490" y="608">INT</text>
+<text x="386" y="624">Total</text>
+<text x="490" y="624">FLOAT</text>
+<text x="386" y="640">State</text>
+<text x="490" y="640">NVARCHAR(MAX)</text>
+<!-- OrderDetail -->
+<g stroke="#c9d1d9" fill="#0d1117"><rect x="708" y="369" width="168" height="126"/><path d="M708 391H876M735 391V495M824 391V495"/></g>
+<text x="792" y="385" font-weight="bold" text-anchor="middle">OrderDetail</text>
+<text x="713" y="407">PK</text>
+<text x="740" y="407">IDOrderDetail</text>
+<text x="829" y="407">INT</text>
+<text x="713" y="423">FK</text>
+<text x="740" y="423">IDProduct</text>
+<text x="829" y="423">INT</text>
+<text x="713" y="439">FK</text>
+<text x="740" y="439">IDOrder</text>
+<text x="829" y="439">INT</text>
+<text x="740" y="455">Quantity</text>
+<text x="829" y="455">INT</text>
+<text x="740" y="471">Price</text>
+<text x="829" y="471">FLOAT</text>
+<text x="740" y="487">Total</text>
+<text x="829" y="487">FLOAT</text>
+</svg>

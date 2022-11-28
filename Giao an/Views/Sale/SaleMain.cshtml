@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Giao_an.Models.Sale>
+
+@{
+    ViewBag.Title = "SaleMain";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<h2>SaleMain</h2>
+
+<p>
+    @Html.ActionLink("Create New", "SaleAdd")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IDSale)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SaleName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Condition)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SaleInventory)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IDSale)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SaleName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Condition)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SaleInventory)
+        </td>
+        <td>
+            @Html.ActionLink("Chỉnh sửa", "SaleEdit", new { id=item.IDSale }) |
+            @Html.ActionLink("Xoá", "SaleDelete", new { id=item.IDSale })
+        </td>
+    </tr>
+}
+
+</table>

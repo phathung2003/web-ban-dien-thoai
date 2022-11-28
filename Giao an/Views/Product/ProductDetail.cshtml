@@ -1,0 +1,137 @@
+﻿@model Giao_an.Models.Product
+
+@{
+    ViewBag.Title = "GroupProductDetail";
+    Layout = "~/Views/Shared/Layout/AdminLayout.cshtml";
+}
+
+<p>
+    @Html.ActionLink("Quay về trang chính", "ProductMain")
+</p>
+
+<h2>Chi tiết sản phẩm</h2>
+
+<link rel='stylesheet' type='text/css' media='screen' href='~/Content/CSS/Other Webpage/ProductDetail.css'>
+
+
+<div class="body">
+
+    <div style="display:flex">
+
+        <div class="Picture">
+            <img src="@Url.Content(Model.Image)" width="358px" height="358px" />
+        </div>
+        <div class="Sold">
+            <p style="font-weight:bold;font-size:30px">@Html.DisplayFor(model => model.ProductName)</p>
+
+            <p style="font-weight:bold;font-size:25px;color:red">@Html.DisplayFor(model => model.Price)</p>
+            @if (Model.Inventory <= 0)
+            {
+                <p> Hết hàng</p>
+            }
+        </div>
+        <div class="Form">
+            <table>
+                <tr>
+                    <td colspan="2" style="text-align:center;font-weight:bold">Thông tin sản phẩm</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(model => model.IDCategory)</td>
+                    <td>@Html.DisplayFor(model => model.IDCategory)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(model => model.Category.CategoryName)</td>
+                    <td>@Html.DisplayFor(model => model.Category.CategoryName)</td>
+                </tr>
+                <tr>
+                    <td>Người thêm danh mục</td>
+                    <td>@Html.DisplayFor(model => model.Category.Account.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(model => model.IDAddPerson)</td>
+                    <td>@Html.DisplayFor(model => model.Account.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(model => model.Inventory)</td>
+                    <td>@Html.DisplayFor(model => model.Inventory)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(model => model.Sold)</td>
+                    <td>@Html.DisplayFor(model => model.Sold)</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <div style="display:flex">
+        <div class="Description">
+            <p style="font-weight:bold; text-align:center">
+                @Html.DisplayNameFor(model => model.Description)
+            </p>
+            <p>
+                @Html.DisplayFor(model => model.Description)
+            </p>
+        </div>
+
+        <div class="Info">
+            <table style="border:dashed">
+                <tr>
+                    <td colspan="2" style="text-align:center;font-weight:bold">Thông số kỹ thuật</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.ScreenSize)</td>
+                    <td>@Html.DisplayFor(model => model.ScreenSize)</td>
+                </tr>
+                <tr>
+                    <td>Kích thước màn hình</td>
+                    <td>@Html.DisplayFor(model => model.ResolutionWidth) x @Html.DisplayFor(model => model.ResolutionHeight)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.RefressRate)</td>
+                    <td>
+                        @Html.DisplayFor(model => model.RefressRate)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.OperatingSystem)</td>
+                    <td>@Html.DisplayFor(model => model.OperatingSystem)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Battery)</td>
+                    <td>@Html.DisplayFor(model => model.Battery)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Weight)</td>
+                    <td>@Html.DisplayFor(model => model.Weight)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.ScreenTechology)</td>
+                    <td>@Html.DisplayFor(model => model.ScreenTechology)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.FrontCamera)</td>
+                    <td>@Html.DisplayFor(model => model.FrontCamera)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.BackCemera)</td>
+                    <td>@Html.DisplayFor(model => model.BackCemera)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Chipset)</td>
+                    <td>@Html.DisplayFor(model => model.Chipset)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.RAM)</td>
+                    <td>@Html.DisplayFor(model => model.RAM) GB</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.SIM)</td>
+                    <td>@Html.DisplayFor(model => model.SIM)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
